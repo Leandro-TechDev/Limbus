@@ -50,7 +50,7 @@ function renderizador(data) {
   document.getElementById('char-img').src = `assets/Sinners/Sin${data.id}.webp`
   document.getElementById('char-desc').textContent = data.descricaoLivro
   document.getElementById('char-game').textContent = data.descricaoJogo
-  document.getElementById('char-author').textContent = data.autor
+  document.getElementById('char-book').textContent = `Livro: ${data.titulo}`
 }
 
 function fecharPersonagem() {
