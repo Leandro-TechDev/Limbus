@@ -1,7 +1,7 @@
 const charactersView = document.getElementById('characters-view');
 const profileView = document.getElementById('character-profile');
 let indice = 0;
-
+document.getElementById('ano').textContent = new Date().getFullYear();
 
 function initCarousel() {
   const anterior = document.getElementById('carousel-prev');
@@ -70,7 +70,7 @@ function livroNotas() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     res.json().then(data => {
       let bookCard = `
-      <span id="books-title">Livros</span>
+      <span id="books-title">Acervo</span>
       <div class="archive">`
       for (let i = 0; i < data.length; i++) {
         bookCard +=`
