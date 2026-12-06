@@ -19,9 +19,6 @@ function kpiCall() {
           resposta.json().then(json => {
             const user = json[0]
             sessionStorage.DADOS = user.validacao;
-  
-            setTimeout(function () {            window.location.href = '/app/index.html'
-            }, 1000);
           });
         } else {
           console.log("Houve um erro ao tentar realizar o login!");
