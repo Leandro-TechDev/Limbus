@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preload" href="Tagmarker.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
   <script defer src="script.js"></script>
-  <title>Limbus Co.</title>
+  <title>Dante's Notes</title>
 </head>
 
 <body onload="initCarousel(); livroNotas()">
@@ -125,26 +124,26 @@
 
           <div class="carousel-slide" id="slide-wings">
             <div class="city-section">
-              <h1>A CABEÇA</h1>
-              <h2>O topo da cadeia alimentar.</h2>
-              <span>A Cabeça comanda A Cidade, e suas leis não são negociadas. Nenhuma arma de fogo. Nenhuma
-                inteligência artificial. Nenhum tabu é discutido em voz alta. Aqueles que quebram suas regras não
-                são
-                presos nem julgados — simplesmente <span class="redacted">deixam de existir</span>, e o resto da
-                cidade
-                aprende a não perguntar o porquê.</span>
+              <h1>AS ASAS</h1>
+              <h2>O governo local de cada distrito.</h2>
+              <span>O governo comanda o seu distrito, e suas leis não são negociáveis em seu território. Nenhum tabu é discutido em voz alta. Aqueles que quebram suas regras são exilados para as backstreets — simplesmente <span class="redacted">deixam de serem considerados humanos</span>, e o resto da cidade aprende a não perguntar o porquê.</span>
             </div>
           </div>
         </div>
         <button class="carousel-btn" id="carousel-prev" aria-label="Anterior">‹</button>
         <button class="carousel-btn" id="carousel-next" aria-label="Próximo">›</button>
       </div>
-      </div>
     </section>
     <section class="characters" id="characters-view">
       <span id="chara-title">Personagens</span>
+      <div class="manager-wrap">
+        <span class="manager-label">O Gerente</span>
+        <img class="identity identity-manager" src="https://limbuscompany.wiki.gg/images/Dante_3_StoryLog.png" onclick="troca(13)">
+      </div>
+      <span class="manager-label">Os pecadores</span>
       <div class="archive">
-        <img class="identity" src="assets/Cards/Sinner_1.webp" onclick="troca(1)">
+        <img class="identity" src="assets/Cards/Sinner_1.webp" 
+        onclick="troca(1)">
         <img class="identity" src="assets/Cards/Sinner_2.webp" onclick="troca(2)">
         <img class="identity" src="assets/Cards/Sinner_3.webp" onclick="troca(3)">
         <img class="identity" src="assets/Cards/Sinner_4.webp" onclick="troca(4)">
@@ -170,13 +169,14 @@
         <div class="profile-text">
           <h2 id="char-num"></h2>
           <h1 id="char-name"></h1>
+          <h2 id="char-book"></h2>
           <div>
             <h3>Livro</h3>
             <p class="desc" id="char-desc"></p>
           </div>
           <div>
             <h3>Jogo</h3>
-            <p char="desc" id="char-game"></p>
+            <p class="desc" id="char-game"></p>
           </div>
         </div>
       </div>
@@ -188,7 +188,52 @@
     </section>
 
   </main>
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/Limbus_logo_feather.png" alt="">
+          <span>Limbus Company</span>
+        </div>
+        <p>
+          Um site feito por fã para apresentar os Pecadores e as obras literárias que inspiraram cada um deles.
+        </p>
+      </div>
 
+      <nav class="footer-column">
+        <h4>Explorar</h4>
+        <a href="#about-section">Início</a>
+        <a href="#world-section">Mundo</a>
+        <a href="#characters-view">Personagens</a>
+        <a href="#books-view">Livros</a>
+      </nav>
+
+      <div class="footer-column">
+        <h4>Conta</h4>
+        <a href="/login/login.html">Login</a>
+        <a href="/cad/cad.html">Cadastro</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Créditos</h4>
+        <span>Jogo: Project Moon</span>
+        <span>Livros: seus autores</span>
+        <span>Site: Leandro Ramos</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        Limbus Company, seus personagens, imagens e nomes são propriedade da <b>Project Moon</b>. Este é um projeto de fã, sem fins lucrativos e sem qualquer afiliação com a empresa.
+      </p>
+      <p> 
+        As obras literárias mencionadas pertencem aos seus respectivos autores.
+      </p>
+      <p>
+        © <span id="ano"></span> · <a href="#site">Voltar ao topo ↑</a>
+      </p>
+    </div>
+  </footer>
 </body>
 
 </html>

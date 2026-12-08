@@ -9,6 +9,10 @@ function validarSessao() {
         window.location.replace(LOGIN_URL);
         return false;
     }
+
+    if (document.getElementById('nome')) {
+    document.getElementById('nome').innerHTML = sessionStorage.NOME_USUARIO
+    }
     return true;
 }
 

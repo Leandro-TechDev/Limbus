@@ -146,16 +146,13 @@ function salvarAvaliacao() {
       nota: notaGeral,
       curiosidade: notaCuriosidade
     })
-  })
-    .then(function (res) {
+  }).then(function (res) {
       console.log(res)
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    })
-    .then(function () {
+    }).then(function () {
       personagensBuscar()
-    })
-    .catch(function (erro) {
+    }).catch(function (erro) {
       console.error('Falha ao salvar avaliação:', erro);
       alert('Não foi possível salvar sua avaliação.');
     });

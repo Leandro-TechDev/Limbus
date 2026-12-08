@@ -1,7 +1,24 @@
-function entrar (){
+function cadastrar (){
   const userNome = (userName.value).trim()
   const userMail = (userEmail.value).trim()
   const userSenha = (userPwd.value).trim();
+  const status = document.getElementById("status")
+
+  status.style.color = 'red'
+  if (userNome == undefined || userNome == '') {
+    status.innerHTML = 'Preencha o nome'
+    return
+  }
+
+  const emailVal = 
+  userMail.includes('@') && 
+  userMail.indexOf('@') > 0 &&
+  userMail.includes('.') && 
+  userMail.indexOf('@') < userMail.lastIndexOf('.')
+  if (!emailVal) {
+    status.innerHTML = 'Email incorreto'
+    return
+  }
 
   fetch("/usuarios/cadastrar", {
     method: "POST",
@@ -28,7 +45,7 @@ function entrar (){
         }, 1000);
       })
     } else {
-      console.log("Houve um erro ao tentar realizar o login!");
+      console.log("Houve um erro ao tentar realizar o cadastro!");
       resposta.text().then(texto => {
         console.error(texto);
       });
@@ -43,12 +60,25 @@ function verificarSenhaIgual() {
   const senha = (userPwd.value).trim()
   const senhaConfirma = (userPwdConfirm.value).trim()
   let ex = document.getElementById("extra")
+  const forte = 
+    senha.length >= 8 && 
+    /[A-Z]/.test(senha) && 
+    /[a-z]/.test(senha) && 
+    /[^A-Za-z0-9]/.test(senha)
+    
+  const status = document.getElementById("status")
+
+  status.style.color = 'red'
   
-  if (senha != senhaConfirma || senha === "") {
+  if (senha != senhaConfirma || senha == "") {
     document.getElementById("button-form").disabled = true
     ex.textContent = 'Diferente de senha'
     ex.style.color = 'Red'
-  } else{
+  } else if(!forte){
+    status.textContent = 'Senha fraca'
+    status.style.color = 'red'
+    document.getElementById("button-form").disabled = true
+  } else {
     document.getElementById("button-form").disabled = false
     ex.textContent = ''
   }
@@ -74,7 +104,7 @@ function verificarNivel(senha) {
   if (senha.length > 20) { pontos += 10 } 
   else if (senha.length > 14) { pontos += 12 }
     
-  if (senha.length >= 12) {
+  if (senha.length >= 8) {
     nivel = 2
     if (pontos > 30) nivel = 3
   }
