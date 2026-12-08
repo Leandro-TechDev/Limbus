@@ -40,18 +40,18 @@
         <div id="error-body">
           Você não forneceu nenhum dado ainda.
           <br>
-          Vá para uma dessas páginas, e coloque dados antes de visualizar essa!
-          <div class="user-btn active" onclick="window.location = 'characters.html'">
-            Characters
-          </div>
-          <div class="user-btn active" onclick="window.location = 'books.html'">
+          Entra nessas páginas, e preencha ao menos um dado em cada uma antes de visualizar essa!
+          <div class="user-btn active error-btn" onclick="window.location = 'books.html'">
             Books
+          </div>
+          <div class="user-btn active error-btn" onclick="window.location = 'characters.html'">
+            Characters
           </div>
         </div>
       </div>
 
       <span class="dash-welcome">
-        Bem vindo de volta, Leandro
+        Bem vindo de volta, <span id="nome"></span>
       </span>
       <div class="kpi-area">
 
@@ -88,9 +88,9 @@
             Seus temas favoritos
           </div>
           <div class="kpi-grid">
-            <span class="badge" id="frstTheme">Solidão</span>
-            <span class="badge" id="scndTheme">Guerra</span>
-            <span class="badge" id="thrdTheme">Identidade</span>
+            <span class="badge" id="frstTheme">------</span>
+            <span class="badge" id="scndTheme">------</span>
+            <span class="badge" id="thrdTheme">------</span>
           </div>
         </div>
 

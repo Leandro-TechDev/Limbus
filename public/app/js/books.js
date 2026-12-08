@@ -51,7 +51,7 @@ function livroNotas() {
       }
       document.getElementById('grid').innerHTML = bookCard;
 
-      document.getElementById('dash-title').innerHTML += ` — ${aval} de ${Livros.length} avaliados`;
+      document.getElementById('dash-title').innerHTML = `Avaliar os livros — ${aval} de ${Livros.length} avaliados`;
     })
   })
 };

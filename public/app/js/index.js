@@ -35,6 +35,7 @@ function kpiCall() {
     livroNotas();
     personagensBuscar();
     temasRecorrentesBuscar();
+    document.getElementById('error-warning').style.display = 'none'
   } else {
     let error = document.getElementById('error-warning')
     error.style.display = 'flex'

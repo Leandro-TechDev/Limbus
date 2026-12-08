@@ -26,20 +26,19 @@ function temaPersonagem(req, res) {
 
 function temasRecorrentesPorUsuario(req, res){
   var userId = req.params.id;
+  let data = []
   temaModel.buscarTemasRecorrentes(userId).then(
     function (resultado){
       console.log('Temas recorrentes', resultado)
-      
       if (resultado.length >= 1) {
         console.log(resultado);
         res.status(200).json(resultado)
       } else if (resultado.length == 0) {
         res.status(403).json(
-          data[
+          data.push(
             {descricao: '----'},
             {descricao: '----'},
-            {descricao: '----'}
-          ]
+            {descricao: '----'})
         );
       } else {
         res.status(403).send("Error");
